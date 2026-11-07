@@ -11,10 +11,12 @@ The user uses this project for learning, so **you must explain complex architect
 - **Never** restart the Marimo session. Marimo automatically watches the file for changes
 
 Special repo folder:
-- plans/: 
-    - A special folder that you should use if you make longer plans.
-    - We will often iterate on a .md file together before implementing the plan. 
-    - The bottom of the files should contain tracking of progress for that plan.
+- plans/: use for longer plans and durable source, decision, evidence, and history.
+  We will often iterate on a .md file together before implementation. Progress
+  notes/checklists at the bottom preserve historical context; they are not a second
+  live task queue or status authority. Track local unfinished work in the repository's
+  Beads store as described in [docs/beads.md](docs/beads.md). Preserve historical
+  outcomes and keep substantive review decisions and evidence in their source packets.
 
 
 ## 1. Workflows & Commands

@@ -77,4 +77,4 @@ A reviewable JJ stack above the older `dev` bookmark contains T3a/T3b, T3c, T4, 
 
 - [x] T7 integrated verification and final exported-browser screenshots.
 - [x] T8 consolidated review packet and master-plan cross-reference.
-- [ ] Human acceptance of presentation, assumptions and optional diagnostic scope; integration remains user-controlled.
+Live human-acceptance status is tracked once in Beads `fd-review`; see the [task-tracking guide](../docs/beads.md). This packet retains the review questions, evidence and limits. Integration and deployment remain user-controlled; the cold-disconnected requirement is not accepted or waived.

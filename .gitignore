@@ -187,3 +187,6 @@ local_testing/*
 !local_testing/wealth_autonomous_baseline.md
 !local_testing/wealth_t1_*.png
 !local_testing/wealth_t1_findings.md
+
+# Local Beads physical-root operation gate (native data ignored in .beads/)
+/.beads.gate.lock*
