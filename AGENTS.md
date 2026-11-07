@@ -17,6 +17,7 @@ Special repo folder:
   live task queue or status authority. Track local unfinished work in the repository's
   Beads store as described in [docs/beads.md](docs/beads.md). Preserve historical
   outcomes and keep substantive review decisions and evidence in their source packets.
+- Sync: follow "Sync with GitHub" in the shared PRIME.md. Beads data remote: MrAldrin/financial_dashboards-beads (private).
 
 
 ## 1. Workflows & Commands

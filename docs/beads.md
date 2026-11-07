@@ -3,8 +3,10 @@
 ## Authority and workspace routing
 
 Unfinished local task status uses the sole native Beads store at
-`/home/hsa/projects/financial_dashboards/.beads`. It is intentionally local-only
-and is not source code. Query this store for current task state. The
+`/home/hsa/projects/financial_dashboards/.beads`. It is not source code.
+Sync follows "Sync with GitHub" in the shared PRIME.md. The Beads data remote
+is `MrAldrin/financial_dashboards-beads` (private). Query this store for current
+task state. The
 [verified migration closeout](background/beads-migration-2026-11-06.md)
 records activation and recovery evidence. External preparation alone
 does not establish canonical-store activation.
@@ -14,17 +16,15 @@ and the primary repository context. Do not let Beads discover a store from the
 workspace directory, and do not create per-workspace queues. In fish, for example:
 
 ```fish
-env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --sandbox --readonly where
-env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --sandbox --readonly list
-env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --sandbox --readonly show fd-review
+env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --readonly where
+env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --readonly list
+env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --readonly show fd-review
 ```
 
 `where` confirms the selected store. Use `--readonly` for location checks and
 queries; omit it only for a deliberately authorized issue update. Keep the explicit
-`BEADS_DIR`, primary `-C`, and `--sandbox` on every command. `--sandbox` prevents
-Dolt auto-push; it does not turn an intentional write into a read-only operation.
-Do not configure task remotes, run task sync, move bookmarks, or infer integration
-or deployment authority from task state.
+`BEADS_DIR` and primary `-C` on every command. Do not move bookmarks or infer
+integration or deployment authority from task state.
 
 Plans remain durable sources for decisions, evidence, and history. Their progress
 notes are not another live queue. The review packet remains the substantive source
@@ -73,12 +73,10 @@ are mode `600`, and Pi artifacts have been audited. Run the Pi subagents doctor
 and an explicit fresh Luna/xhigh synthetic canary with observed zero tool calls
 before those reads. Do not install tools or change global/profile settings.
 
-Before first native initialization, preseed the private local `.beads/config.yaml`
-with exactly these seven keys and values:
+For native initialization, use the tracked `.beads/config.yaml`. Sync follows
+the shared PRIME.md. Keep these other privacy settings:
 
 ```yaml
-dolt.local-only: true
-dolt.auto-push: false
 backup.enabled: false
 backup.git-push: false
 export.auto: false
@@ -91,13 +89,13 @@ with the explicit store and repository context above; use `--json` when checking
 provenance. For example, query each key separately:
 
 ```fish
-env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --sandbox --readonly config get dolt.local-only
-env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --sandbox --readonly config get dolt.auto-push
-env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --sandbox --readonly config get backup.enabled
-env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --sandbox --readonly config get backup.git-push
-env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --sandbox --readonly config get export.auto
-env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --sandbox --readonly config get export.git-add
-env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --sandbox --readonly config get --json metrics.disabled
+env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --readonly config get sync.remote
+env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --readonly config get dolt.auto-push
+env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --readonly config get backup.enabled
+env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --readonly config get backup.git-push
+env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --readonly config get export.auto
+env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --readonly config get export.git-add
+env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --readonly config get --json metrics.disabled
 ```
 
 Do not use a full location-dependent config dump to claim effective settings.
@@ -118,9 +116,9 @@ actual Beads backup verbs; run them only for an authorized operation, with the
 canonical store explicitly selected:
 
 ```fish
-env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --sandbox backup init /home/hsa/.local/share/beads-backups/financial_dashboards/native
-env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --sandbox backup sync
-env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --sandbox --readonly backup status
+env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards backup init /home/hsa/.local/share/beads-backups/financial_dashboards/native
+env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards backup sync
+env BEADS_DIR=/home/hsa/projects/financial_dashboards/.beads NO_COLOR=1 bd -C /home/hsa/projects/financial_dashboards --readonly backup status
 ```
 
 `backup.enabled: false` prevents automatic backup; it does not replace an
@@ -129,11 +127,14 @@ checkout. Keep original source snapshots and private migration evidence outside
 the removable checkout as well. `bd export` JSONL is an issue interchange format,
 not a full native recovery backup.
 
-A clone or code push does **not** restore the ignored `.beads` database. An
-independent clone needs its own private restore destination; never point its
+A clone or code push does **not** restore the ignored `.beads` database.
+For remote restore, follow the shared PRIME.md and run `bd bootstrap --yes`
+with the tracked config in the independent clone. The native backup procedure
+below remains an alternative recovery path.
+An independent clone needs its own private restore destination; never point its
 `BEADS_DIR` back at the existing primary store. For recovery, first create a new,
 separate, private native root with no existing native database. Preseed its config
-with the seven settings above. This example uses `/private/new-native-root` as both
+with the current settings above. This example uses `/private/new-native-root` as both
 working directory and store context. For an independent clone, replace that root
 with the clone's own primary directory and `.beads` path throughout; never reuse
 the old primary override. With the intended new `BEADS_DIR` explicit and no `-C`
@@ -141,7 +142,7 @@ until initialization:
 
 ```fish
 cd /private/new-native-root
-env BEADS_DIR=/private/new-native-root/.beads bd --sandbox init --non-interactive --skip-hooks --skip-agents --prefix fd
+env BEADS_DIR=/private/new-native-root/.beads bd init --non-interactive --skip-hooks --skip-agents --prefix fd
 ```
 
 After initialization, use an explicit `-C` for that same initialized root and verify
@@ -149,9 +150,9 @@ After initialization, use an explicit `-C` for that same initialized root and ve
 with the same explicit `BEADS_DIR` and `-C`, use the full native backup path:
 
 ```fish
-env BEADS_DIR=/private/new-native-root/.beads bd -C /private/new-native-root --sandbox --readonly where
-env BEADS_DIR=/private/new-native-root/.beads bd -C /private/new-native-root --sandbox --readonly count
-env BEADS_DIR=/private/new-native-root/.beads bd -C /private/new-native-root --sandbox backup restore --force /home/hsa/.local/share/beads-backups/financial_dashboards/native
+env BEADS_DIR=/private/new-native-root/.beads bd -C /private/new-native-root --readonly where
+env BEADS_DIR=/private/new-native-root/.beads bd -C /private/new-native-root --readonly count
+env BEADS_DIR=/private/new-native-root/.beads bd -C /private/new-native-root backup restore --force /home/hsa/.local/share/beads-backups/financial_dashboards/native
 ```
 
 `--force` replaces the selected destination with backup contents. Use it only for
