@@ -4,8 +4,9 @@
 
 Unfinished local task status uses the sole native Beads store at
 `/home/hsa/projects/financial_dashboards/.beads`. It is intentionally local-only
-and is not source code. Query this store for current task state. The migration
-closeout records activation and recovery evidence. External preparation alone
+and is not source code. Query this store for current task state. The
+[verified migration closeout](background/beads-migration-2026-11-06.md)
+records activation and recovery evidence. External preparation alone
 does not establish canonical-store activation.
 
 Every `jj` workspace for this same repository must explicitly select that one store
